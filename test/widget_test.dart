@@ -7,24 +7,44 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
 
 import 'package:mid_term/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  tearDown(Get.reset);
+
+  testWidgets('Counter increments, decrements, updates status, and opens detail page',
+      (WidgetTester tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
+    // Verify initial counter and status.
     expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Zero : 0'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
+    // Tap '+' to increment to positive.
     await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
     expect(find.text('1'), findsOneWidget);
+    expect(find.text('Positive : 1'), findsOneWidget);
+
+    // Tap '-' twice to reach negative.
+    await tester.tap(find.byIcon(Icons.remove));
+    await tester.pump();
+    expect(find.text('0'), findsOneWidget);
+    expect(find.text('Zero : 0'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.remove));
+    await tester.pump();
+    expect(find.text('-1'), findsOneWidget);
+    expect(find.text('Negative : -1'), findsOneWidget);
+
+    // Tap counter to navigate to DetailPage.
+    await tester.tap(find.text('-1'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Final Result : -1'), findsOneWidget);
+    expect(find.text('This is the detail page'), findsOneWidget);
   });
 }

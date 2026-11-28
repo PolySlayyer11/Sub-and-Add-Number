@@ -9,7 +9,7 @@ class DetailPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Final Result : ${finalResult}'),
+        title: Text('Final Result : $finalResult'),
       ),
       body: const Center(
         child: Text('This is the detail page'),

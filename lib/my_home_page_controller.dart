@@ -8,11 +8,11 @@ class MyHomePageController extends GetxController {
 
   @override
   void onInit() {
-    // TODO: implement onInit
     super.onInit();
+    _assignStatus();
   }
 
-  _assignStatus() {
+  void _assignStatus() {
     if (nb.value > 0) {
       strStatus.value = "Positive : ${nb.value}";
     } else if (nb.value == 0) {
@@ -22,14 +22,13 @@ class MyHomePageController extends GetxController {
     }
   }
 
-  add() {
+  void add() {
     nb.value++;
     _assignStatus();
   }
 
-  minus() {
+  void minus() {
     nb.value--;
-    print("nb value ${nb.value}");
     _assignStatus();
   }
 }

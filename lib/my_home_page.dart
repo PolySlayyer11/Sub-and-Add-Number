@@ -20,14 +20,14 @@ class MyHomePage extends StatelessWidget {
           onPressed: () {
             myHomePageController.minus();
           },
-          icon: Icon(Icons.minimize, color: Colors.red),
+          icon: const Icon(Icons.remove, color: Colors.red),
         ),
         actions: [
           IconButton(
             onPressed: () {
               myHomePageController.add();
             },
-            icon: Icon(Icons.add, color: Colors.blue),
+            icon: const Icon(Icons.add, color: Colors.blue),
           ),
         ],
       ),
